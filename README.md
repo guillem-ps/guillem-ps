@@ -4,56 +4,22 @@
 
 ---
 
-## About
+## 👨‍💻 About Me
 
-I build small, practical tools focused on eliminating manual work from engineering workflows.
+💡 Automation-oriented engineer focused on building practical systems.
+🐧 Linux-first mindset. Clear tooling. Reproducible workflows.
 
-My work revolves around:
-
-- automation-first design
-- Linux-first environments
-- test-driven system thinking
-- reproducible workflows
-- tooling over frameworks
-
-I prefer systems that are observable, inspectable, and easy to reason about.
+Computer Engineering graduate from [University of Girona](https://www.udg.edu/en/).
 
 ---
 
-## What you'll find here
-
-Most repositories fall into one of these categories:
-
-- CLI tools
-- automation utilities
-- backend services
-- experiments around system modeling
-- dotfiles and environment configuration
-
-If something feels minimal, that's intentional.
+|  |  |
+|--|--|
+| 🧠 Currently exploring | Automation systems & declarative modeling |
+| ⚙️ Building | CLI tooling & backend utilities |
+| 🤝 Open to | Interesting technical collaborations |
+| 📬 Contact | guillem.ps12@gmail.com |
 
 ---
 
-## Engineering Principles
-
-- Automate yourself out of repetitive work.
-- Prefer declarative state over imperative chaos.
-- Reduce surface area.
-- Avoid unnecessary abstractions.
-- Make systems boring and predictable.
-
----
-
-## Current Focus
-
-Actively exploring:
-
-- workflow automation tooling
-- domain-driven modeling in small systems
-- operational simplicity
-- structured debugging
-
----
-
-## Environment
-
+Tools evolve. Principles remain.
