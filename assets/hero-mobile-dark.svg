@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" role="img" aria-labelledby="title">
+  <title id="title">Guillem Pozo Sebastián — Backend Engineer</title>
+  <rect width="600" height="250" rx="20" fill="#0d1117"/>
+  <path d="M0 212 C120 196 170 240 280 220 S430 196 600 226 V250 H0Z" fill="#161b22"/>
+  <g fill="none" stroke="#30363d" stroke-width="1.5">
+    <path d="M440 34 498 56 560 30 584 70 536 96 486 88 440 34Z"/><path d="M498 56 486 88M560 30 536 96"/>
+  </g>
+  <g fill="#0d1117" stroke="#a371f7" stroke-width="2.5">
+    <circle cx="440" cy="34" r="5"/><circle cx="498" cy="56" r="6"/><circle cx="560" cy="30" r="5"/>
+    <circle cx="584" cy="70" r="5"/><circle cx="536" cy="96" r="6"/><circle cx="486" cy="88" r="5"/>
+  </g>
+  <text x="32" y="132" fill="#e6edf3" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="40" font-weight="700">Guillem Pozo Sebastián</text>
+  <text x="34" y="170" fill="#a371f7" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="600">Backend Engineer</text>
+  <text x="34" y="200" fill="#8b949e" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19">APIs · system integrations · Linux</text>
+</svg>

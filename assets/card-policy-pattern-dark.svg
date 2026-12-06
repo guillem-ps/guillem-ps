@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" role="img" aria-label="policy-pattern project status">
+  <rect x="1" y="1" width="418" height="138" rx="14" fill="#0d1117" stroke="#30363d"/>
+  <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+    <text x="24" y="40" fill="#e6edf3" font-size="22" font-weight="700">policy-pattern</text>
+    <text x="24" y="62" fill="#8b949e" font-size="12">embeddable ReBAC authorization engine for Python</text>
+    <text x="24" y="96" fill="#8b949e" font-size="11">RELEASE</text>
+    <text x="24" y="118" fill="#a371f7" font-size="16" font-weight="600">v0.7.1</text>
+    <text x="24" y="132" fill="#8b949e" font-size="10">2026-11-16</text>
+    <text x="170" y="96" fill="#8b949e" font-size="11">CI</text>
+    <text x="170" y="118" fill="#3fb950" font-size="16" font-weight="600">passing</text>
+    <text x="290" y="96" fill="#8b949e" font-size="11">COVERAGE</text>
+    <text x="290" y="118" fill="#e6edf3" font-size="16" font-weight="600">100%</text>
+  </g>
+</svg>
