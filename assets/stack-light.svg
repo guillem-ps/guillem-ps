@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 118" role="img" aria-labelledby="title">
+  <title id="title">Stack: Python, REST APIs, PostgreSQL, Linux, Docker, and GIS</title>
+  <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+    <text x="18" y="22" fill="#57606a" font-size="12" font-weight="700" letter-spacing="1.2">STACK</text>
+    <g fill="#24292f" stroke="#8250df" stroke-width="1.5" font-size="15" font-weight="600" text-anchor="middle">
+      <rect x="16" y="34" width="82" height="32" rx="16" fill="#ffffff"/><text x="57" y="55" stroke="none">Python</text><rect x="106" y="34" width="112" height="32" rx="16" fill="#ffffff"/><text x="162" y="55" stroke="none">REST APIs</text><rect x="226" y="34" width="128" height="32" rx="16" fill="#ffffff"/><text x="290" y="55" stroke="none">PostgreSQL</text><rect x="16" y="76" width="76" height="32" rx="16" fill="#ffffff"/><text x="54" y="97" stroke="none">Linux</text><rect x="100" y="76" width="84" height="32" rx="16" fill="#ffffff"/><text x="142" y="97" stroke="none">Docker</text>
+    </g>
+    <text x="204" y="97" fill="#57606a" font-size="13">also</text>
+    <rect x="240" y="76" width="62" height="32" rx="16" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="271" y="97" fill="#57606a" font-size="15" text-anchor="middle">GIS</text>
+  </g>
+</svg>
