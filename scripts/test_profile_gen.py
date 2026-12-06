@@ -328,6 +328,29 @@ class ProfileGenTests(TestCase):
         with self.assertRaises(ValueError):
             card_data({"tag_name": "v1", "published_at": "garbage"}, {"workflow_runs": []}, None)
 
+    def test_card_data_missing_run_conclusion_is_fatal(self) -> None:
+        """
+        A workflow run without a conclusion is malformed GitHub data and raises.
+        """
+        runs: Json = {"workflow_runs": [{}]}
+        with self.assertRaises(KeyError):
+            card_data(RELEASE, runs, None)
+
+    def test_project_repo_validation(self) -> None:
+        """
+        Project repositories accept one safe owner/name pair and reject malformed paths.
+        """
+        project: Project = Project("a/b", "d")
+        self.assertEqual(project.repo, "a/b")
+        dotted: Project = Project("a/.dotfiles", "d")
+        self.assertEqual(dotted.name, ".dotfiles")
+        invalid_repos: tuple[str, ...] = ("noslash", "a/b/c", "a/../x", "../x", "a/..", "a/.", "./a", "a b/c")
+        repo: str
+        for repo in invalid_repos:
+            with self.subTest(repo=repo):
+                with self.assertRaises(ValueError):
+                    Project(repo, "d")
+
     def test_render_svg_escapes(self) -> None:
         """
         Values are XML-escaped before they are placed into the SVG template.
@@ -338,16 +361,24 @@ class ProfileGenTests(TestCase):
 
     def test_replace_block(self) -> None:
         """
-        Replaces only the marked block, keeps backslashes in the body literal, and rejects missing or half markers.
+        Replaces only the marked block, keeps backslashes in the body literal, and rejects missing, half,
+        stray-extra or duplicated markers.
         """
-        src: str = "a\n<!-- card:policy-pattern:start -->\nold\n<!-- card:policy-pattern:end -->\nb"
-        expected: str = "a\n<!-- card:policy-pattern:start -->\nnew\\1\n<!-- card:policy-pattern:end -->\nb"
+        start: str = "<!-- card:policy-pattern:start -->"
+        end: str = "<!-- card:policy-pattern:end -->"
+        src: str = f"a\n{start}\nold\n{end}\nb"
+        expected: str = f"a\n{start}\nnew\\1\n{end}\nb"
         self.assertEqual(replace_block(src, "card:policy-pattern", "new\\1"), expected)
-        bad_inputs: tuple[str, ...] = ("no markers", "<!-- card:policy-pattern:start -->\nx", "x\n<!-- card:policy-pattern:end -->")
+        bad_inputs: tuple[str, ...] = (
+            "no markers", f"{start}\nx", f"x\n{end}", f"{start}\nx\n{start}\ny\n{end}", f"{start}\nx\n{end}\ny\n{end}",
+        )
         bad: str
         for bad in bad_inputs:
             with self.assertRaises(ValueError):
                 replace_block(bad, "card:policy-pattern", "x")
+        duplicate: str = src + "\n" + src
+        with self.assertRaises(ValueError):
+            replace_block(duplicate, "card:policy-pattern", "x")
 
 
 if __name__ == "__main__":

@@ -26,6 +26,7 @@ RUNS_PER_PAGE: Final[int] = 1
 ISO_DATE_LEN: Final[int] = 10
 CI_COLOR: Final[dict[str, str]] = {"passing": "ok", "failing": "bad"}
 CI_CONCLUSIONS: Final[dict[str, CiStatus]] = {"success": "passing", "failure": "failing", "timed_out": "failing", "startup_failure": "failing"}
+REPO_PATTERN: Final[Pattern[str]] = re_compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,14 @@ class Project:
     description: str
     workflow: str = "test.yaml"
     branch: str = "master"
+
+    def __post_init__(self) -> None:
+        """
+        Guarantees that repo contains exactly one safe owner/name pair.
+        """
+        parts: set[str] = set(self.repo.split("/"))
+        if REPO_PATTERN.fullmatch(self.repo) is None or {".", ".."} & parts:
+            raise ValueError(f"invalid repository name: {self.repo}")
 
     @property
     def name(self) -> str:
@@ -104,17 +113,21 @@ def replace_block(text: str, name: str, body: str) -> str:
     """
     Replaces a block of text in the given text, delimited by markers with the given name, with the provided body.
 
-    Returns the modified text. 
-    Raises a ValueError if the markers are not found.
+    Returns the modified text.
+    Raises a ValueError unless exactly one matching marker pair is found.
     """
     start: str = f"<!-- {name}:start -->"
     end: str = f"<!-- {name}:end -->"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError(f"expected exactly one start and one end marker for {name}")
+
     pattern: Pattern[str] = re_compile(re_escape(start) + r".*?" + re_escape(end), DOTALL)
     replaced: str
     count: int
-    replaced, count = pattern.subn(lambda _: f"{start}\n{body}\n{end}", text, count=1)
-    if count == 0:
-        raise ValueError(f"missing markers for {name}")
+    replaced, count = pattern.subn(lambda _: f"{start}\n{body}\n{end}", text)
+    if count != 1:
+        raise ValueError(f"expected exactly one marker pair for {name}, found {count}")
+
     return replaced
 
 
