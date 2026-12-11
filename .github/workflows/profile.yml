@@ -5,16 +5,29 @@ on:
     - cron: "17 5 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: profile
   cancel-in-progress: false
 
 jobs:
+  keepalive:
+    # GitHub disables scheduled workflows after 60 days without repo activity.
+    # Assumption (not documented by GitHub): re-enabling via the API resets that timer.
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Keep schedule enabled
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/profile.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   refresh:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run tests
