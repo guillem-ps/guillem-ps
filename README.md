@@ -12,7 +12,7 @@ I build backend systems: REST APIs, integrations between services, and the Postg
 
 ## Featured
 <!-- card:policy-pattern:start -->
-<a href="https://github.com/guillem-ps/policy-pattern"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-policy-pattern-dark.svg"><img src="assets/card-policy-pattern-light.svg" width="420" alt="policy-pattern: embeddable ReBAC authorization engine for Python. Release v0.7.1 (2026-11-16), CI passing, coverage 100%."></picture></a>
+<a href="https://github.com/guillem-ps/policy-pattern"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-policy-pattern-dark.svg"><img src="assets/card-policy-pattern-light.svg" width="420" alt="policy-pattern: embeddable ReBAC authorization engine for Python. Release v0.7.2 (2026-12-13), CI passing, coverage 100%."></picture></a>
 <!-- card:policy-pattern:end -->
 
 Embeddable ReBAC authorization engine inspired by Google Zanzibar: pluggable storage, no server required.
